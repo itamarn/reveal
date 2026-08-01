@@ -1,0 +1,2 @@
+export const XP={ACTIVITY:80,HABIT:25,WEEK_COMPLETE:200};
+export function completeActivity(game){ const xp=game.xp+XP.ACTIVITY; const completedThisWeek=game.completedThisWeek+1; const level=Math.floor(xp/500)+1; const unlockedBadges=[...game.unlockedBadges]; if(completedThisWeek>=game.weeklyTarget&&!unlockedBadges.includes('שבוע מלא'))unlockedBadges.push('שבוע מלא'); return {...game,xp,level,completedThisWeek,unlockedBadges}; }

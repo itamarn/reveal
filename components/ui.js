@@ -1,0 +1,4 @@
+export const activityIcon=t=>t==='swim'?'🏊':t==='bike'?'🚴':t==='calisthenics'?'🤸':t==='sauna'?'♨️':t==='rest'?'🌿':'🚶';
+export function ring(value,total,label){const pct=Math.min(100,Math.round(value/Math.max(total,1)*100));return `<div class="ring" style="--p:${pct*3.6}deg"><div><strong>${value}/${total}</strong><small>${label}</small></div></div>`}
+export function tabs(active){const data=[['today','⌂','היום'],['progress','▥','התקדמות'],['program','▣','תוכנית'],['labs','⌁','בדיקות'],['more','•••','עוד']];return `<nav class="tabs">${data.map(([id,icon,label])=>`<button data-tab="${id}" class="${active===id?'active':''}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav>`}
+export function statCard(label,value,unit='',accent='blue'){return `<div class="stat-card ${accent}"><small>${label}</small><strong>${value}</strong><span>${unit}</span></div>`}
